@@ -1,0 +1,15 @@
+[package]
+name = "tutor_os"
+version = "0.1.0"
+edition = "2021"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+
+[[bin]]
+name = "tutor_os"
+test = false
+bench = false
