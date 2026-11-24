@@ -2,26 +2,14 @@
 #![no_main] // И сразу выкидываем основную функцию main
 
 use core::panic::PanicInfo;
+mod vga_buffer;
 
-//это автоматом ссылка на срез в памяти на 8 бит * 12 символов которые беруться из char
-// который 8 бит на количество 12 символов и мы получаем тупо СРЕЗ на 12 байт в памяти в которые по ASCII 8 бит (0-255) зашифрован символ
-static HELLO: &[u8] = b"Hello World!";
 // Короче по базе Раст и другие ЯП хеширует название функции в бинарнике по типу 434BV_start89
 // для поддержки перегрузки функций и других фишек ЯП, но нам для чистого бинарника нужно чистое название функции
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
-    // указатель на начало VGA буфер
-    let vga_buffer = 0xb8000 as *mut u8;
-
-    for (i, &byte) in HELLO.iter().enumerate() {
-        unsafe {
-            *vga_buffer.offset(i as isize * 2) = byte;
-            *vga_buffer.offset(i as isize * 2 + 1) = 0xb;
-        }
-    }
-
-    // Эта функция в чистом бинарнике это точка входа, а loop() это обработка основного runtime программы
-    // которая в придачу завернута в panic что-бы можно было прекратить выполнение программы
+    println!("Testing output text:   {};   {};", 123, 90.234);
+    panic!("Some panic message");
     loop {}
 }
 
@@ -29,5 +17,6 @@ pub extern "C" fn _start() -> ! {
 /// в случае ошибки
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
+    println!("{}", _info);
     loop {}
 }
