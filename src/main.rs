@@ -7,6 +7,7 @@
 //Главная функция обертка для обработки тестов
 #![reexport_test_harness_main = "test_main"]
 
+
 use core::panic::PanicInfo;
 use tutor_os::println;
 
@@ -14,9 +15,16 @@ use tutor_os::println;
 pub extern "C" fn _start() -> ! {
     println!("Hello World{}", "!");
 
+    tutor_os::init(); // new
+
+    // invoke a breakpoint exception
+    x86_64::instructions::interrupts::int3(); // new
+
+    // as before
     #[cfg(test)]
     test_main();
 
+    println!("It did not crash!");
     loop {}
 }
 
