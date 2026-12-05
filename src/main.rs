@@ -15,12 +15,8 @@ use tutor_os::println;
 pub extern "C" fn _start() -> ! {
     println!("Hello World{}", "!");
 
-    tutor_os::init(); // new
+    tutor_os::init();
 
-    // invoke a breakpoint exception
-    x86_64::instructions::interrupts::int3(); // new
-
-    // as before
     #[cfg(test)]
     test_main();
 

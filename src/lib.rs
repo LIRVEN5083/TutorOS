@@ -13,6 +13,8 @@ pub mod vga_buffer;
 
 pub mod interrupts;
 
+pub mod gdt;
+
 pub trait Testable {
     fn run(&self) -> ();
 }
@@ -76,5 +78,6 @@ pub fn exit_qemu(exit_code: QemuExitCode) {
 
 // создание IDT - Image Descriptor Table
 pub fn init() {
+    gdt::init();
     interrupts::init_idt();
 }
