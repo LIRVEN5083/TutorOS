@@ -10,10 +10,18 @@
 
 use core::panic::PanicInfo;
 use tutor_os::println;
+use tutor_os::print;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
-    println!("Hello World{}", "!");
+    println!("Hello World!\n");
+    println!(r#"    /\_____/\
+   /  o   o  \
+  ( ==  ^  == )
+   )         (
+  (           )
+ ( (  )   (  ) )
+(__(__)___(__)__)\n"#);
 
     tutor_os::init();
 
@@ -21,7 +29,7 @@ pub extern "C" fn _start() -> ! {
     test_main();
 
     println!("It did not crash!");
-    loop {}
+    tutor_os::hlt_loop();
 }
 
 /// This function is called on panic.
@@ -29,7 +37,7 @@ pub extern "C" fn _start() -> ! {
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
-    loop {}
+    tutor_os::hlt_loop();
 }
 
 #[cfg(test)]
