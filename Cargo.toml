@@ -17,6 +17,7 @@ test = true
 bench = false
 
 [dependencies]
+pc-keyboard = "0.7.0"
 pic8259 = "0.11.0"
 bootloader = "0.9"
 volatile = "0.2.6"
